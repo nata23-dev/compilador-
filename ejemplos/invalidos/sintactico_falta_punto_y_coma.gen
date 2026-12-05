@@ -1,0 +1,5 @@
+ecosistema eden {
+    entero poblacion;
+    poblacion := 40
+    observar lumina;
+}

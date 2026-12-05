@@ -1,0 +1,6 @@
+ecosistema eden {
+    si (energia = 50) {
+        poblacion := poblacion & 2;
+    }
+    observar lumina; @
+}

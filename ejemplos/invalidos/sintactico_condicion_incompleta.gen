@@ -1,0 +1,6 @@
+ecosistema eden {
+    decimal energia;
+    si (energia >= ) {
+        reproducir lumina;
+    }
+}

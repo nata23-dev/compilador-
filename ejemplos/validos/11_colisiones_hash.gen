@@ -1,0 +1,22 @@
+ecosistema laguna {
+
+    especie lobo {
+        peso := 45;
+    }
+
+    especie sapo {
+        peso := 1;
+    }
+
+    especie salamandra {
+        peso := 2;
+    }
+
+    especie zorro {
+        peso := 6;
+    }
+
+    especie lince {
+        peso := 18;
+    }
+}

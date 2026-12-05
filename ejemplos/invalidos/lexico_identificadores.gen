@@ -1,0 +1,4 @@
+ecosistema eden {
+    entero _poblacion;
+    decimal energía;
+}

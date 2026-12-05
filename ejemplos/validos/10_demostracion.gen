@@ -1,0 +1,34 @@
+ecosistema eden {
+
+    habitat selva {
+        temperatura := 28.5;
+        alimento := 90;
+    }
+
+    especie lumina {
+        poblacion := 40;
+        energia := 75.0;
+    }
+
+    entero individuos;
+    decimal resistencia;
+
+    individuos := 40;
+    resistencia := 0.65;
+    resistencia := (resistencia + 0.15) * 2 - 1 / 4;
+
+    evolucionar 8 ciclos {
+        mutar lumina resistencia tasa 0.10;
+        seleccionar lumina por resistencia;
+    }
+
+    si (individuos < 100) {
+        reproducir lumina;
+    } sino {
+        observar lumina;
+    }
+
+    mientras (individuos < 100) {
+        individuos := individuos + 10;
+    }
+}

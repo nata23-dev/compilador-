@@ -1,4 +1,15 @@
-"""AFD para validar identificadores de GENESIS."""
+"""AFD que valida los identificadores de GENESIS.
+
+Un identificador comienza con una letra y después puede tener letras,
+dígitos o guiones bajos. Solo aceptamos letras sin acentos ni ñ.
+
+    Estados: q0 (inicial), q1 (final) y qE (rechazo).
+
+            L    D    _    OTRO
+    q0     q1   qE   qE   qE
+    q1     q1   q1   q1   qE
+    qE     qE   qE   qE   qE
+"""
 
 Q0 = "q0"
 Q1 = "q1"
@@ -10,34 +21,42 @@ ESTADO_INICIAL = Q0
 ESTADOS_FINALES = (Q1,)
 ESTADO_RECHAZO = QE
 
-# Filas: q0, q1, qE. Columnas: L, D, _, OTRO.
-TRANSICIONES = (
-    (Q1, QE, QE, QE),
-    (Q1, Q1, Q1, QE),
-    (QE, QE, QE, QE),
-)
+# Cada fila corresponde a un estado y cada columna a una categoría.
+TRANSICIONES = {
+    Q0: (Q1, QE, QE, QE),
+    Q1: (Q1, Q1, Q1, QE),
+    QE: (QE, QE, QE, QE),
+}
 
 
 def _categoria(caracter: str) -> int:
-    """Devuelve la columna de la tabla correspondiente al carácter."""
+    """Convertimos el carácter en la columna que le toca en la tabla."""
     if "A" <= caracter <= "Z" or "a" <= caracter <= "z":
         return 0
     if "0" <= caracter <= "9":
         return 1
     if caracter == "_":
         return 2
-    return 3  # OTRO
+    return 3
+
+
+def estado_final(cadena: str) -> str:
+    """Recorremos la cadena completa y devolvemos el estado donde terminamos."""
+    estado = ESTADO_INICIAL
+    for caracter in cadena:
+        estado = TRANSICIONES[estado][_categoria(caracter)]
+    return estado
 
 
 def acepta_identificador(cadena: str) -> bool:
-    """Acepta solo si, tras consumir toda la cadena, el estado es q1."""
-    estado = ESTADO_INICIAL
-    for caracter in cadena:
-        if estado == Q0:
-            fila = 0
-        elif estado == Q1:
-            fila = 1
-        else:
-            fila = 2
-        estado = TRANSICIONES[fila][_categoria(caracter)]
-    return estado in ESTADOS_FINALES
+    """Aceptamos solo si al consumir toda la cadena quedamos en q1."""
+    return estado_final(cadena) in ESTADOS_FINALES
+
+
+def motivo_identificador_invalido(cadena: str) -> str:
+    """Explicamos con palabras sencillas por qué el AFD rechazó la cadena."""
+    if not cadena:
+        return "El identificador está vacío."
+    if _categoria(cadena[0]) != 0:
+        return "Debe comenzar con una letra."
+    return "Contiene caracteres no permitidos (solo letras sin acento, dígitos y _)."

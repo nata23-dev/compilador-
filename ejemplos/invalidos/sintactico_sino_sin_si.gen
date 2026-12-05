@@ -1,0 +1,6 @@
+ecosistema eden {
+    observar lumina;
+    sino {
+        reproducir lumina;
+    }
+}

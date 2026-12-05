@@ -1,0 +1,5 @@
+ecosistema eden {
+    evolucionar 3 ciclos {
+        entero hijos;
+    }
+}

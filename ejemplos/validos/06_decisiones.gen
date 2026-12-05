@@ -1,0 +1,17 @@
+ecosistema eden {
+    decimal energia;
+    energia := 75.5;
+
+    si (energia >= 50) {
+        reproducir lumina;
+    } sino {
+        observar lumina;
+    }
+
+    si (energia != 0) {
+        energia := energia - 1;
+    }
+
+    si (energia * 2 == 100) {
+    }
+}

@@ -1,0 +1,6 @@
+ecosistema eden {
+    entero poblacion;
+    entero generacion;
+    decimal energia;
+    decimal resistencia;
+}

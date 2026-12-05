@@ -1,0 +1,13 @@
+ecosistema eden {
+    entero poblacion;
+    poblacion := 40;
+
+    mientras (poblacion < 200) {
+        poblacion := poblacion + 10;
+    }
+
+    mientras (poblacion > 0) {
+        poblacion := poblacion - 25;
+        observar lumina;
+    }
+}

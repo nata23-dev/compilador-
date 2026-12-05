@@ -1,0 +1,10 @@
+ecosistema eden {
+    entero total;
+    decimal promedio;
+
+    total := 2 + 3 * 4;
+    total := (2 + 3) * 4;
+    total := total - 8 / 2 - 1;
+    promedio := (total * 1.5 + 0.25) / (total - 3);
+    promedio := ((promedio));
+}

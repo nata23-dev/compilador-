@@ -1,0 +1,6 @@
+ecosistema eden {
+    energia := 1.2.3;
+    poblacion := 5.;
+    evolucionar 8ciclos {
+    }
+}

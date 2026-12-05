@@ -1,0 +1,14 @@
+ecosistema eden {
+
+    especie lumina {
+        poblacion := 40;
+        resistencia := 0.65;
+    }
+
+    evolucionar 8 ciclos {
+        mutar lumina resistencia tasa 0.10;
+        seleccionar lumina por resistencia;
+        reproducir lumina;
+        observar lumina;
+    }
+}

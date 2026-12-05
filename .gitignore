@@ -22,3 +22,7 @@ secrets*.json
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+
+# Tabla de símbolos generada al ejecutar el compilador
+datos/*
+!datos/.gitkeep

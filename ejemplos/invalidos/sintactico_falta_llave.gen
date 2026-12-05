@@ -1,0 +1,6 @@
+ecosistema eden {
+    entero poblacion;
+    mientras (poblacion < 200) {
+        poblacion := poblacion + 10;
+
+}

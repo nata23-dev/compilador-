@@ -1,0 +1,9 @@
+ecosistema eden {
+    entero poblacion;
+    decimal energia;
+
+    poblacion := 40;
+    energia := 75.5;
+    poblacion := poblacion + 10;
+    energia := (energia + 5) / 2;
+}

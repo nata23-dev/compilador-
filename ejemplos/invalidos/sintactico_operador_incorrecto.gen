@@ -1,0 +1,4 @@
+ecosistema eden {
+    entero poblacion;
+    poblacion := poblacion + * 2;
+}

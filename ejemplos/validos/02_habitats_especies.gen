@@ -1,0 +1,22 @@
+ecosistema eden {
+
+    habitat selva {
+        temperatura := 28.5;
+        humedad := 80;
+    }
+
+    habitat desierto {
+        temperatura := 41.0;
+        humedad := 5;
+    }
+
+    especie lumina {
+        poblacion := 40;
+        energia := 75.0;
+    }
+
+    especie velox {
+        poblacion := 12;
+        velocidad := 9.5;
+    }
+}

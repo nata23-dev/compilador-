@@ -1,0 +1,22 @@
+ecosistema eden {
+    entero poblacion;
+    decimal energia;
+    poblacion := 40;
+    energia := 60.0;
+
+    evolucionar 5 ciclos {
+        mientras (poblacion < 100) {
+            si (energia > 50) {
+                reproducir lumina;
+                poblacion := poblacion + 15;
+            } sino {
+                si (energia <= 10) {
+                    observar lumina;
+                }
+                energia := energia + 5.5;
+            }
+        }
+        mutar lumina energia tasa 1;
+        seleccionar lumina por energia;
+    }
+}

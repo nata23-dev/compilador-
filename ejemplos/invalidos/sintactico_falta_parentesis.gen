@@ -1,0 +1,4 @@
+ecosistema eden {
+    decimal energia;
+    energia := (energia + 5 / 2;
+}

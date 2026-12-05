@@ -187,7 +187,9 @@ class PruebasInterfaz(unittest.TestCase):
         self.app.compilar()
         self.assertEqual(self.filas(self.app.tabla_errores), [])
         self.assertEqual(len(self.filas(self.app.tabla_tokens)), 4)
-        self.app.abrir(str(DEMOSTRACION))
+        # Confirmamos el descarte para probar la apertura tras haber editado.
+        with mock.patch("genesis.interfaz.messagebox.askyesno", return_value=True):
+            self.app.abrir(str(DEMOSTRACION))
         self.app.compilar()
         self.assertIn("aceptado", self.app.estado.cget("text"))
 

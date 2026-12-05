@@ -1,4 +1,4 @@
-"""Une las etapas del compilador en un solo proceso.
+"""Unimos las etapas del compilador en un solo proceso.
 
     código fuente → analizador léxico → tabla HASH → analizador sintáctico
 
